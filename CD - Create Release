@@ -3,7 +3,7 @@ name: CD - Create Release
 
 on:
   workflow_run:
-    workflows: ["Add GitHub Actions workflow to validate blueprint"]
+    workflows: ["Validate Home Assistant Blueprint"]
     types:
       - completed
 
@@ -18,13 +18,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.workflow_run.head_branch }}
 
       - name: Create Release
-        run: |
-          gh release create v1.0.${{ github.run_number }} \
-            --title "Privacy-Cam Release" \
-            --notes "Automated release"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "v1.0.${{ github.run_number }}" \
+            --title "Privacy-Cam Release" \
+            --notes "Automated release"
